@@ -38,22 +38,29 @@
                 </div>
             </div>
 
+            @canany(['update', 'delete'], $recipe)
+                <div class="bg-navy rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs font-bold text-cream/75">Menu Pemilik Resep</span>
+                    @can('update', $recipe)
+                        <div class="flex items-center gap-2.5">
+                            <a href="{{route ('recipes.edit', $recipe)}}"
+                                class="px-5 py-2.5 rounded-full bg-amber text-navy text-sm font-extrabold hover:opacity-90 transition">
+                                Edit Resep
+                            </a>
+                        @endcan
+                        @can('delete', $recipe)
+                            <form action="{{ route ('recipes.delete', $recipe)}}" method="POST">
+                                @csrf
+                                @method('DELETE')
 
-            <div class="bg-navy rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
-                <span class="text-xs font-bold text-cream/75">Menu Pemilik Resep</span>
-                <div class="flex items-center gap-2.5">
-                    <a href="/recipes/1/edit"
-                        class="px-5 py-2.5 rounded-full bg-amber text-navy text-sm font-extrabold hover:opacity-90 transition">
-                        Edit Resep
-                    </a>
-                    <form action="/recipes/1" method="POST">
-                        <button type="submit"
-                            class="px-5 py-2.5 rounded-full bg-red-500/15 border border-red-400/40 text-red-200 text-sm font-extrabold hover:bg-red-500 hover:text-white transition">
-                            Hapus
-                        </button>
-                    </form>
+                                <button type="submit"
+                                    class="px-5 py-2.5 rounded-full bg-red-500/15 border border-red-400/40 text-red-200 text-sm font-extrabold hover:bg-red-500 hover:text-white transition">
+                                    Hapus
+                                </button>
+                            </form>
+                        @endcan
+                    </div>
                 </div>
-            </div>
-        </div>
+        </div>@endcanany
     </div>
 </x-layout>

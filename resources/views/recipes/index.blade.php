@@ -39,7 +39,7 @@
          </a>
         @foreach ($categories as $category)
             <a href="{{ route('recipes.index', [ 'category' => $category->slug, 'search' => request('search')]) }}"
-                class="px-4 py-2 rounded-full text-sm font-bold border transition {{ request('category') === $category->name ? 'bg-navy text-cream border-navy' : 'bg-white text-navy border-sand hover:border-navy' }}">
+                class="px-4 py-2 rounded-full text-sm font-bold border transition {{ request('category') === $category->slug ? 'bg-navy text-cream border-navy' : 'bg-white text-navy border-sand hover:border-navy' }}">
                 {{$category->name}}
             </a>
         @endforeach

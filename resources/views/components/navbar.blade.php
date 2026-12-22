@@ -3,7 +3,7 @@
         <a href="{{ url('/') }}" class="flex items-center gap-2.5">
             <span
                 class="w-9 h-9 rounded-full bg-navy text-cream flex items-center justify-center font-extrabold text-sm">H</span>
-            <span class="font-extrabold text-lg tracking-tight">Hackuliner</span>
+            <span class="font-extrabold text-lg tracking-tight">Kuliner</span>
         </a>
 
         <nav class="flex items-center gap-3">
@@ -21,7 +21,7 @@
 
 
             @auth
-                <a href="/recipes/create"
+                <a href="{{route ('recipes.create')}}"
                     class="px-4 py-2 rounded-full text-sm font-bold bg-coral text-white hover:opacity-90 transition">
                     + Tambah Resep
                 </a>
